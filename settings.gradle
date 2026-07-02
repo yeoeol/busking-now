@@ -15,6 +15,7 @@ include 'core:outbox-message-relay'
 include 'core:inbox'
 include 'core:tsid'
 include 'core:log'
+include 'core:api-docs'
 
 include 'service:user'
 include 'service:busking'

@@ -1,4 +1,4 @@
-package ticket.reserve.core.log;
+package ticket.reserve.core.dataserializer;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.DeserializationFeature;
