@@ -1,2 +1,8 @@
+plugins {
+    id 'java-library'
+}
+
 dependencies {
+    api 'org.springdoc:springdoc-openapi-starter-webmvc-api:2.8.15'
+    compileOnly 'org.springframework.boot:spring-boot-starter-security'
 }

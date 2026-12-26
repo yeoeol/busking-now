@@ -15,8 +15,6 @@ dependencies {
     implementation 'org.locationtech.jts:jts-core:1.20.0'
     implementation 'org.hibernate.orm:hibernate-spatial'
 
-    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.0.3'
-
     // DB
     implementation 'org.springframework.boot:spring-boot-starter-data-redis'
     runtimeOnly 'com.mysql:mysql-connector-j'
@@ -26,4 +24,5 @@ dependencies {
     implementation project(':core:global')
     implementation project(':core:tsid')
     implementation project(':core:log')
+    implementation project(':core:api-docs')
 }
