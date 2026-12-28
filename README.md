@@ -1,4 +1,8 @@
-# 🛠 Tech Stack
+# Busking-Now
+
+버스킹 공연을 찾고 구독하면 공연 시작 전에 푸시 알림을 받을 수 있는 서비스입니다.
+
+## 🛠 Tech Stack
 ![Java](https://img.shields.io/badge/Java-%23ED8B00.svg?style=flat-square&logo=openjdk&logoColor=white)
 ![Spring](https://img.shields.io/badge/Spring-%236DB33F.svg?style=flat-square&logo=spring&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-%236DB33F.svg?style=flat-square&logo=springboot&logoColor=white)
@@ -14,7 +18,21 @@
 ![Git](https://img.shields.io/badge/git-%23F05032.svg?style=flat-square&logo=git&logoColor=white)
 ![GitHub](https://img.shields.io/badge/github-%23181717.svg?style=flat-square&logo=github&logoColor=white)
 
-# ⭐ 기술적 의사결정
+## 시스템 아키텍처
+
+[![버스킹 플랫폼의 Gateway 요청 경로와 Kafka 이벤트 흐름](docs/architecture/system.svg)](docs/architecture/system.png)
+
+Spring Cloud Gateway는 Eureka에서 서비스 위치를 조회해 요청을 전달합니다. 공연이 등록되면 Busking이 Kafka에 이벤트를 발행하고, Subscription은 알림 예약에 필요한 공연 정보를 저장합니다. 공연 시작 전에는 Subscription이 발행한 알림 이벤트를 Notification이 받아 Firebase Cloud Messaging으로 구독자에게 푸시를 보냅니다.
+
+> Gradle 모듈 기준 구성도입니다. Payment는 별도 모듈로 구현되어 있으며 현재 Docker Compose 실행 목록에는 포함되지 않습니다.
+
+## ERD
+
+[![Busking-Now 회원, 공연, 구독, 알림, 이미지, 결제 테이블 관계도](docs/architecture/erd.svg)](docs/architecture/erd.png)
+
+실선은 JPA로 매핑한 연관관계이고, 점선은 서비스 간에 ID로 연결되는 논리적 관계입니다. `subscription`은 공연과 회원 ID 조합에 유일 제약을 두어 같은 회원의 공연별 구독 상태를 한 행에서 관리합니다.
+
+## ⭐ 기술적 의사결정
 - **MSA & Gateway**: 마이크로서비스 아키텍처 기반의 서비스 분리 및 Gateway를 통한 단일 진입점 구축
 - **Event-Driven (Kafka)**: Kafka를 활용한 서비스 간 느슨한 결합(Loose Coupling) 및 비동기 이벤트 처리
 - **Concurrency Control (Redisson)**: AOP와 Redis 분산 락을 활용한 대용량 트래픽 동시성 제어 및 데이터 정합성 보장
@@ -78,13 +96,3 @@
 - 부하 테스트
 - 단위 테스트
 - 동시 요청 성능 분석(테스트 코드) - 낙관적/비관적/분산 락 비교
-
----
-## 아키텍처
-<img width="895" height="498" alt="busking-draw_1" src="https://github.com/user-attachments/assets/11960ae7-2ae2-4c81-aa37-68319f83748e" />
-
-아키텍처 추후 수정 예정.
-
-## ERD
-추후 추가 예정.
-

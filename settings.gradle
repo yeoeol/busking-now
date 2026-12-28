@@ -1,4 +1,4 @@
-rootProject.name = 'ticket-reserve'
+rootProject.name = 'Busking-Now'
 
 include 'platform'
 include 'core'
@@ -6,7 +6,6 @@ include 'service'
 
 include 'platform:gateway'
 include 'platform:registry'
-//include 'platform:configserver'
 
 include 'core:event'
 include 'core:global'
@@ -23,7 +22,3 @@ include 'service:payment'
 include 'service:image'
 include 'service:notification'
 include 'service:subscription'
-//include 'service:admin'
-//include 'service:inventory'
-//include 'service:reservation'
-
