@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820" role="img" aria-labelledby="title desc"><title id="title">Busking-Now · 버스킹 서비스 아키텍처</title><desc id="desc">Gateway가 Eureka를 통해 일곱 서비스로 요청을 전달합니다. 결제, 공연, 구독 서비스는 Kafka에 이벤트를 발행하고 구독, 인기 공연, 알림 서비스가 관련 이벤트를 소비합니다.</desc><style>text{font-family:Arial,"Malgun Gothic","Noto Sans CJK KR",sans-serif}</style>
+<rect x="0" y="0" width="1400" height="820" rx="0" fill="#f4f7fb" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="1400" height="92" rx="0" fill="#102940" stroke="none" stroke-width="1.5"/>
+<rect x="42" y="39" width="5" height="14" rx="2" fill="#5ce3c5" stroke="none" stroke-width="1.5"/>
+<rect x="51" y="31" width="5" height="30" rx="2" fill="#5ce3c5" stroke="none" stroke-width="1.5"/>
+<rect x="60" y="23" width="5" height="46" rx="2" fill="#5ce3c5" stroke="none" stroke-width="1.5"/>
+<rect x="69" y="34" width="5" height="24" rx="2" fill="#5ce3c5" stroke="none" stroke-width="1.5"/>
+<rect x="78" y="40" width="5" height="12" rx="2" fill="#5ce3c5" stroke="none" stroke-width="1.5"/>
+<text x="106" y="58" font-size="35" fill="white" font-weight="700" text-anchor="start">Busking-Now</text>
+<text x="385" y="56" font-size="23" fill="#cfdeed" font-weight="600" text-anchor="start">버스킹 플랫폼 아키텍처</text>
+<path d="M835 46h35" stroke="#85b7ff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<path transform="translate(871 46) rotate(0)" d="M-10 -6L1 0L-10 6Z" fill="#85b7ff"/>
+<text x="883" y="52" font-size="17" fill="white" font-weight="600" text-anchor="start">HTTP 요청</text>
+<path d="M1013 46h35" stroke="#5ce3c5" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<path transform="translate(1049 46) rotate(0)" d="M-10 -6L1 0L-10 6Z" fill="#5ce3c5"/>
+<text x="1061" y="52" font-size="17" fill="white" font-weight="600" text-anchor="start">Kafka 이벤트</text>
+<path d="M1191 46h35" stroke="#cbb0ff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="5 5"/>
+<path transform="translate(1227 46) rotate(0)" d="M-10 -6L1 0L-10 6Z" fill="#cbb0ff"/>
+<text x="1239" y="52" font-size="17" fill="white" font-weight="600" text-anchor="start">서비스 탐색</text>
+<rect x="40" y="126" width="292" height="98" rx="15" fill="white" stroke="#ccd9e7" stroke-width="1.5"/>
+<rect x="526" y="126" width="348" height="98" rx="14" fill="#225ac5" stroke="none" stroke-width="1.5"/>
+<rect x="1068" y="126" width="292" height="98" rx="15" fill="#f3efff" stroke="#d6c9ef" stroke-width="1.5"/>
+<text x="186" y="166" font-size="25" fill="#102940" font-weight="600" text-anchor="middle">Web Client</text>
+<text x="186" y="198" font-size="18" fill="#486078" font-weight="600" text-anchor="middle">브라우저</text>
+<text x="700" y="166" font-size="25" fill="white" font-weight="600" text-anchor="middle">Spring Cloud Gateway</text>
+<text x="700" y="198" font-size="18" fill="white" font-weight="600" text-anchor="middle">JWT 검증  ·  요청 라우팅</text>
+<text x="1214" y="166" font-size="25" fill="#7045b4" font-weight="600" text-anchor="middle">Eureka</text>
+<text x="1214" y="198" font-size="18" fill="#486078" font-weight="600" text-anchor="middle">서비스 레지스트리</text>
+<path d="M333 175H519" stroke="#225ac5" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<path transform="translate(524 175) rotate(0)" d="M-10 -6L1 0L-10 6Z" fill="#225ac5"/>
+<text x="429" y="161" font-size="17" fill="#225ac5" font-weight="600" text-anchor="middle">HTTP</text>
+<path d="M876 175H1060" stroke="#7045b4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+<path transform="translate(1066 175) rotate(0)" d="M-10 -6L1 0L-10 6Z" fill="#7045b4"/>
+<text x="971" y="161" font-size="17" fill="#7045b4" font-weight="600" text-anchor="middle">인스턴스 조회</text>
+<path d="M700 225V265M130 265H1270" stroke="#225ac5" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<path d="M130 265v29" stroke="#225ac5" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<path transform="translate(130 300) rotate(90)" d="M-10 -6L1 0L-10 6Z" fill="#225ac5"/>
+<rect x="40" y="302" width="180" height="186" rx="14" fill="white" stroke="#c9d8e9" stroke-width="1.5"/>
+<rect x="105" y="318" width="50" height="50" rx="13" fill="#edf4ff" stroke="none" stroke-width="1.5"/>
+<g transform="translate(130 343)">
+<path d="M-7 -9a7 7 0 1 0 14 0a7 7 0 1 0 -14 0M-14 14Q-14 1 0 1T14 14" stroke="#225ac5" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+</g>
+<text x="130" y="400" font-size="22" fill="#102940" font-weight="600" text-anchor="middle">User</text>
+<text x="130" y="434" font-size="18" fill="#486078" font-weight="600" text-anchor="middle">회원 · 인증</text>
+<text x="130" y="462" font-size="17" fill="#486078" font-weight="400" text-anchor="middle">JWT 발급</text>
+<path d="M320 265v29" stroke="#225ac5" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<path transform="translate(320 300) rotate(90)" d="M-10 -6L1 0L-10 6Z" fill="#225ac5"/>
+<rect x="230" y="302" width="180" height="186" rx="14" fill="white" stroke="#c9d8e9" stroke-width="1.5"/>
+<rect x="295" y="318" width="50" height="50" rx="13" fill="#edf4ff" stroke="none" stroke-width="1.5"/>
+<g transform="translate(320 343)">
+<path d="M-16 -13H16V13H-16ZM-16 9L-4 -3L3 4L8 -1L16 7M6 -6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" stroke="#225ac5" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+</g>
+<text x="320" y="400" font-size="22" fill="#102940" font-weight="600" text-anchor="middle">Image</text>
+<text x="320" y="434" font-size="18" fill="#486078" font-weight="600" text-anchor="middle">이미지 관리</text>
+<text x="320" y="462" font-size="17" fill="#486078" font-weight="400" text-anchor="middle">Azure Blob</text>
+<path d="M510 265v29" stroke="#225ac5" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<path transform="translate(510 300) rotate(90)" d="M-10 -6L1 0L-10 6Z" fill="#225ac5"/>
+<rect x="420" y="302" width="180" height="186" rx="14" fill="white" stroke="#c9d8e9" stroke-width="1.5"/>
+<rect x="485" y="318" width="50" height="50" rx="13" fill="#edf4ff" stroke="none" stroke-width="1.5"/>
+<g transform="translate(510 343)">
+<path d="M-17 -12H17V12H-17ZM-17 -4H17M-10 5H-3" stroke="#225ac5" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+</g>
+<text x="510" y="400" font-size="22" fill="#102940" font-weight="600" text-anchor="middle">Payment</text>
+<text x="510" y="434" font-size="18" fill="#486078" font-weight="600" text-anchor="middle">결제 승인</text>
+<text x="510" y="462" font-size="17" fill="#486078" font-weight="400" text-anchor="middle">Toss Payments</text>
+<path d="M510 490V549" stroke="#00776c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<path transform="translate(510 555) rotate(90)" d="M-10 -6L1 0L-10 6Z" fill="#00776c"/>
+<path d="M700 265v29" stroke="#225ac5" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<path transform="translate(700 300) rotate(90)" d="M-10 -6L1 0L-10 6Z" fill="#225ac5"/>
+<rect x="610" y="302" width="180" height="186" rx="14" fill="white" stroke="#c9d8e9" stroke-width="1.5"/>
+<rect x="675" y="318" width="50" height="50" rx="13" fill="#edf4ff" stroke="none" stroke-width="1.5"/>
+<g transform="translate(700 343)">
+<path d="M-7 9V-11L13 -16V5M-7 9a5 4 0 1 0 -10 0a5 4 0 1 0 10 0M13 5a5 4 0 1 0 -10 0a5 4 0 1 0 10 0" stroke="#225ac5" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+</g>
+<text x="700" y="400" font-size="22" fill="#102940" font-weight="600" text-anchor="middle">Busking</text>
+<text x="700" y="434" font-size="18" fill="#486078" font-weight="600" text-anchor="middle">공연 등록 · 조회</text>
+<text x="700" y="462" font-size="17" fill="#486078" font-weight="400" text-anchor="middle">공연 정보 관리</text>
+<path d="M700 490V549" stroke="#00776c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<path transform="translate(700 555) rotate(90)" d="M-10 -6L1 0L-10 6Z" fill="#00776c"/>
+<path d="M890 265v29" stroke="#225ac5" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<path transform="translate(890 300) rotate(90)" d="M-10 -6L1 0L-10 6Z" fill="#225ac5"/>
+<rect x="800" y="302" width="180" height="186" rx="14" fill="white" stroke="#c9d8e9" stroke-width="1.5"/>
+<rect x="865" y="318" width="50" height="50" rx="13" fill="#edf4ff" stroke="none" stroke-width="1.5"/>
+<g transform="translate(890 343)">
+<path d="M-12 -15H12V16L0 8L-12 16ZM-6 -4L-2 0L6 -8" stroke="#225ac5" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+</g>
+<text x="890" y="400" font-size="22" fill="#102940" font-weight="600" text-anchor="middle">Subscription</text>
+<text x="890" y="434" font-size="18" fill="#486078" font-weight="600" text-anchor="middle">공연 구독 · 취소</text>
+<text x="890" y="462" font-size="17" fill="#486078" font-weight="400" text-anchor="middle">알림 예약</text>
+<path d="M853 490V549" stroke="#00776c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<path transform="translate(853 555) rotate(90)" d="M-10 -6L1 0L-10 6Z" fill="#00776c"/>
+<path d="M927 555V497" stroke="#00776c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<path transform="translate(927 490) rotate(-90)" d="M-10 -6L1 0L-10 6Z" fill="#00776c"/>
+<path d="M1080 265v29" stroke="#225ac5" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<path transform="translate(1080 300) rotate(90)" d="M-10 -6L1 0L-10 6Z" fill="#225ac5"/>
+<rect x="990" y="302" width="180" height="186" rx="14" fill="white" stroke="#c9d8e9" stroke-width="1.5"/>
+<rect x="1055" y="318" width="50" height="50" rx="13" fill="#edf4ff" stroke="none" stroke-width="1.5"/>
+<g transform="translate(1080 343)">
+<path d="M-16 14V3H-9V14ZM-3 14V-5H4V14ZM10 14V-15H17V14Z" stroke="#225ac5" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+</g>
+<text x="1080" y="400" font-size="22" fill="#102940" font-weight="600" text-anchor="middle">Hot Busking</text>
+<text x="1080" y="434" font-size="18" fill="#486078" font-weight="600" text-anchor="middle">인기 공연 집계</text>
+<text x="1080" y="462" font-size="17" fill="#486078" font-weight="400" text-anchor="middle">Redis 랭킹</text>
+<path d="M1080 555V497" stroke="#00776c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<path transform="translate(1080 490) rotate(-90)" d="M-10 -6L1 0L-10 6Z" fill="#00776c"/>
+<path d="M1270 265v29" stroke="#225ac5" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<path transform="translate(1270 300) rotate(90)" d="M-10 -6L1 0L-10 6Z" fill="#225ac5"/>
+<rect x="1180" y="302" width="180" height="186" rx="14" fill="white" stroke="#c9d8e9" stroke-width="1.5"/>
+<rect x="1245" y="318" width="50" height="50" rx="13" fill="#edf4ff" stroke="none" stroke-width="1.5"/>
+<g transform="translate(1270 343)">
+<path d="M-15 9Q-11 5 -11 -4A11 11 0 0 1 11 -4Q11 5 15 9ZM-4 14Q0 19 4 14" stroke="#225ac5" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+</g>
+<text x="1270" y="400" font-size="22" fill="#102940" font-weight="600" text-anchor="middle">Notification</text>
+<text x="1270" y="434" font-size="18" fill="#486078" font-weight="600" text-anchor="middle">푸시 알림</text>
+<text x="1270" y="462" font-size="17" fill="#486078" font-weight="400" text-anchor="middle">Firebase FCM</text>
+<path d="M1270 555V497" stroke="#00776c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<path transform="translate(1270 490) rotate(-90)" d="M-10 -6L1 0L-10 6Z" fill="#00776c"/>
+<rect x="40" y="556" width="1320" height="102" rx="15" fill="#dbf5ef" stroke="#99d9cd" stroke-width="1.5"/>
+<text x="74" y="600" font-size="28" fill="#00776c" font-weight="700" text-anchor="start">Apache Kafka</text>
+<text x="74" y="631" font-size="18" fill="#00776c" font-weight="600" text-anchor="start">비동기 이벤트 처리</text>
+<path d="M355 577V637" stroke="#9ad8ce" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<text x="399" y="599" font-size="21" fill="#00776c" font-weight="700" text-anchor="start">Outbox</text>
+<text x="399" y="630" font-size="18" fill="#102940" font-weight="600" text-anchor="start">결제 승인 · 공연 변경 · 구독 이벤트 발행</text>
+<text x="896" y="599" font-size="21" fill="#00776c" font-weight="700" text-anchor="start">Inbox</text>
+<text x="896" y="630" font-size="18" fill="#102940" font-weight="600" text-anchor="start">공연 · 구독 이벤트 수신 및 중복 처리 방지</text>
+<rect x="40" y="688" width="550" height="100" rx="15" fill="white" stroke="#ccd9e7" stroke-width="1.5"/>
+<rect x="612" y="688" width="748" height="100" rx="15" fill="white" stroke="#ccd9e7" stroke-width="1.5"/>
+<text x="70" y="727" font-size="18" fill="#486078" font-weight="600" text-anchor="start">데이터 저장소</text>
+<text x="70" y="765" font-size="24" fill="#102940" font-weight="700" text-anchor="start">MySQL</text>
+<text x="170" y="764" font-size="17" fill="#486078" font-weight="400" text-anchor="start">서비스별 데이터</text>
+<text x="340" y="765" font-size="24" fill="#102940" font-weight="700" text-anchor="start">Redis</text>
+<text x="420" y="764" font-size="17" fill="#486078" font-weight="400" text-anchor="start">캐시 · 랭킹</text>
+<text x="644" y="727" font-size="18" fill="#486078" font-weight="600" text-anchor="start">로그 수집 및 시각화</text>
+<text x="644" y="765" font-size="24" fill="#102940" font-weight="700" text-anchor="start">Logstash</text>
+<text x="890" y="765" font-size="24" fill="#102940" font-weight="700" text-anchor="start">Elasticsearch</text>
+<text x="1220" y="765" font-size="24" fill="#102940" font-weight="700" text-anchor="start">Kibana</text>
+<path d="M788 757h65" stroke="#486078" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<path transform="translate(858 757) rotate(0)" d="M-10 -6L1 0L-10 6Z" fill="#486078"/>
+<path d="M1096 757h65" stroke="#486078" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<path transform="translate(1166 757) rotate(0)" d="M-10 -6L1 0L-10 6Z" fill="#486078"/>
+</svg>
