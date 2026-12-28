@@ -35,7 +35,8 @@ public class JwtCookieGatewayFilter extends AbstractGatewayFilterFactory<Object>
             "/api/buskings", "/api/buskings/*",
             // static resources
             "/users/css/**", "/buskings/css/**", "/inventories/css/**",
-            "/admin/images/**"
+            "/admin/images/**",
+            "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**", "/docs/**"
     );
 
     @Override

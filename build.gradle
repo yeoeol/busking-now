@@ -56,5 +56,11 @@ subprojects {
         bootJar { enabled = false }
         jar { enabled = true }
     }
+
+    if (project.path.startsWith(':service:')) {
+        dependencies {
+            implementation project(':core:api-docs')
+        }
+    }
 }
 

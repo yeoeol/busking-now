@@ -18,14 +18,6 @@ public class RestClientConfig {
     private String buskingServiceUrl;
 
     @Bean
-    public RestClient.Builder restClientBuilder(
-            AuthenticationInterceptor authenticationInterceptor
-    ) {
-        return RestClient.builder()
-                .requestInterceptor(authenticationInterceptor);
-    }
-
-    @Bean
     public RestClient buskingRestClient() {
         return restClientBuilder
                 .baseUrl(buskingServiceUrl)
